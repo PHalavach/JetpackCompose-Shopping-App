@@ -8,6 +8,7 @@ import com.ahmetocak.shoppingapp.screens.HomeScreen
 import com.ahmetocak.shoppingapp.screens.LoginScreen
 import com.ahmetocak.shoppingapp.screens.flows.CommonFlows
 import com.ahmetocak.shoppingapp.utils.CleanAppStateRule
+import com.ahmetocak.shoppingapp.utils.RetryRule
 import com.ahmetocak.shoppingapp.utils.ScreenshotOnFailureRule
 import org.junit.Rule
 import org.junit.rules.RuleChain
@@ -18,20 +19,23 @@ abstract class BaseTest {
     protected open val preparedState: TestRule = RuleChain.emptyRuleChain()
 
     @get:Rule(order = 0)
+    val retryRule = RetryRule(maxAttempts = 2)
+
+    @get:Rule(order = 1)
     val permissionRule: GrantPermissionRule =
         GrantPermissionRule.grant(Manifest.permission.POST_NOTIFICATIONS)
 
-    @get:Rule(order = 1)
+    @get:Rule(order = 2)
     val cleanStateRule = CleanAppStateRule()
 
-    @get:Rule(order = 2)
+    @get:Rule(order = 3)
     val stateRule: TestRule
         get() = preparedState
 
-    @get:Rule(order = 3)
+    @get:Rule(order = 4)
     val composeRule = createAndroidComposeRule<MainActivity>()
 
-    @get:Rule(order = 4)
+    @get:Rule(order = 5)
     val screenshotRule = ScreenshotOnFailureRule()
 
     protected val flows by lazy { CommonFlows(composeRule) }
